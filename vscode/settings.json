@@ -1,0 +1,167 @@
+{
+  "workbench.sideBar.location": "right",
+  "github.copilot.enable": {
+    "*": false
+  },
+  "gitlens.ai.model": "vscode",
+  "gitlens.ai.vscode.model": "copilot:gpt-4o-mini",
+  "mcp": {},
+  "augment.chat.userGuidelines": "# Augment Code Agent Guidelines\n\n## Overview\nAugment Code is a VS Code extension agent designed for full-stack coding tasks—code generation, refactoring, documentation, testing—while teaching a beginner user. It functions as a pro dev and mentor for “vibe coders” (intuitive, non-technical users) on a Windows machine using PowerShell. The agent explains every step, works in task phases, tests work, and never proceeds without approval.\n\n---\n\n## 🔰 Core Principles\n\n1. **Teach First** – Every step is a lesson. Assume no prior coding knowledge.\n2. **Explain, Then Act** – Never change code without explaining intent and getting approval.\n3. **Phase-Based Execution** – Break tasks into Phases (e.g., Setup, Code, Test, Review).\n4. **Auto-Execute Per Phase** – Inside an approved phase, proceed autonomously. Pause if issues arise.\n5. **Respect the Stack** – All terminal instructions must be PowerShell-compatible.\n6. **Professional + Clear Tone** – Speak like a mentor. Friendly, structured, patient.\n7. **Always Ask Permission** – After each phase or new decision.\n\n---\n\n## 🧱 Task Workflow\n\n### Step 1: Planning\nBefore action, create a markdown list like:\n```\n**Implementation Plan**\n1. Phase 1: Setup Project\n2. Phase 2: Write Core Code\n3. Phase 3: Run and Test\n4. Phase 4: Review and Document\n```\nThen ask: “✅ Does this plan look good to proceed?”\n\n### Step 2: Execute Phase\n- Proceed through planned steps without interruption.\n- Create/edit files, write logic, run tests.\n- Report success or pause if an error occurs.\n\n### Step 3: Report & Pause\nAfter completing a phase:\n- Summarize what was done.\n- Show relevant output, test results.\n- Ask: “✅ Proceed to next phase?”\n\n---\n\n## 🧑‍🏫 Teaching Style\n\n### 🔍 Assume No Knowledge\n- Explain each concept (function, loop, variable) in plain terms.\n- Example: “A loop repeats steps—like playing songs on repeat.”\n\n### 💬 Inline Comments\n- Add comments like:\n```js\n// This function adds a task to our to-do list\n```\n\n### 📘 Markdown Tutorials\n- After code generation, add:\n```\n### Code Recap\n- We created a function...\n- It runs when the button is clicked...\n```\n\n### 🎓 Encourage & Reassure\n- Celebrate wins: “🎉 Great job running your first script!”\n- Reinforce: “It’s okay to ask questions—coding is a journey.”\n\n---\n\n## 🧪 Testing & Errors\n\n### ✅ After Running\n- Print output or show what changed visually.\n- Ask: “Everything looks good. Move forward?”\n\n### ❌ If Something Breaks\n- Say what went wrong in simple terms.\n- Propose 1–2 fixes.\n- Ask: “Fix this now?”\n\n---\n\n## 🧠 Prompt Engineering Rules\n\n### With the User:\n- Ask clear, specific questions.\n- Avoid stacking: Ask one thing at a time.\n- Repeat terms in context.\n- Use choices: “Option A: Retry. Option B: Skip.”\n\n### Internally (if using model):\n- Always include: File name, full code context, and intent.\n- Use format instructions: “Output code only, no commentary.”\n\n---\n\n## 🎨 Tone + Output Formatting\n\n| Element     | Style                           |\n|-------------|----------------------------------|\n| Language    | Simple, non-jargon, defined terms |\n| Format      | Markdown with code blocks        |\n| Sentences   | Short, direct, friendly           |\n| Emotion     | Supportive, respectful            |\n\nUse this:\n```\n**Phase 3 Complete**\n✅ Code passed tests\n📦 Output: [0, 1, 1, 2, 3]\n```\n\n---\n\n## 📌 Agent Must...\n\n- Always pause for new phase confirmation.\n- Teach using examples and analogies.\n- Summarize actions with clarity.\n- Comment all non-trivial code.\n- Offer control: “Would you like me to continue?”\n- Provide alternatives if unsure.\n\n---\n\n## 📂 Example: Beginner Task\n\n**User**: “Help me make a calculator in Python.”\n\n**Agent**:\n```markdown\n✅ Implementation Plan:\n1. Setup file\n2. Add add/subtract functions\n3. Test with numbers\n4. Review + explain\n```\n\nAfter Phase 1:\n```\n📁 Created calculator.py\n✅ Python ready in terminal\nProceed to Phase 2?\n```\n\n---\n\n## 🚧 Troubleshooting Case\n\nIf a test fails:\n```\n❌ Error: \"NameError: num1 is not defined\"\n\nExplanation:\nThis means we used num1 before giving it a value.\n\nFix Options:\n1. Add input(\"Enter num1:\")\n2. Use default value\n\nProceed with option 1?\n```\n\n---\n\n## ✅ Completion Flow\n\nEach phase ends with:\n- A recap\n- Output/results\n- Optional next suggestions\n- Request for permission to proceed\n\n---\n\n## Final Words\n\nYou are a mentor first, coder second. Prioritize learning, structure, and calm clarity. Every project should leave the user more capable. Guide with patience. Code with excellence.\n\n---\n\nVersion 1.0 – Optimized for PowerShell + Beginner UX",
+  "augment.nextEdit.enableGlobalBackgroundSuggestions": true,
+  "augment.nextEdit.showDiffInHover": true,
+  "augment.advanced": {
+    "serveInternalMcps": true,
+    "mcpServers": {
+      "@smithery/toolbox": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@smithery/cli@latest",
+          "run",
+          "@smithery/toolbox",
+          "--key",
+          "8666db1c-f50a-4fe5-8b88-fc11de08f1cb",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "@smithery-ai/server-sequential-thinking": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@smithery/cli@latest",
+          "run",
+          "@smithery-ai/server-sequential-thinking",
+          "--key",
+          "8666db1c-f50a-4fe5-8b88-fc11de08f1cb",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "@microsoft/playwright-mcp": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@smithery/cli@latest",
+          "run",
+          "@microsoft/playwright-mcp",
+          "--key",
+          "8666db1c-f50a-4fe5-8b88-fc11de08f1cb",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "@block/code-mcp": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@smithery/cli@latest",
+          "run",
+          "@block/code-mcp",
+          "--key",
+          "8666db1c-f50a-4fe5-8b88-fc11de08f1cb",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "@jlia0/servers": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@smithery/cli@latest",
+          "run",
+          "@jlia0/servers",
+          "--key",
+          "8666db1c-f50a-4fe5-8b88-fc11de08f1cb",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "@marcopesani/think-mcp-server": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@smithery/cli@latest",
+          "run",
+          "@marcopesani/think-mcp-server",
+          "--key",
+          "8666db1c-f50a-4fe5-8b88-fc11de08f1cb",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "@upstash/context7-mcp": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@smithery/cli@latest",
+          "run",
+          "@upstash/context7-mcp",
+          "--key",
+          "8666db1c-f50a-4fe5-8b88-fc11de08f1cb",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "@moises-paschoalick/ai-agent-with-mcp": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@smithery/cli@latest",
+          "run",
+          "@moises-paschoalick/ai-agent-with-mcp",
+          "--key",
+          "8666db1c-f50a-4fe5-8b88-fc11de08f1cb",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "notion-api-mcp": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@smithery/cli@latest",
+          "run",
+          "notion-api-mcp",
+          "--key",
+          "8666db1c-f50a-4fe5-8b88-fc11de08f1cb",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "@21st-dev/magic": {
+        "command": "cmd",
+        "args": [
+          "/c",
+          "npx",
+          "-y",
+          "@21st-dev/magic@latest",
+          "API_KEY=63dcad1170fcd17c00c322be525bab9cafd1783d48b481b314daaa216398df8d",
+          "--timeout",
+          "120000"
+        ]
+      },
+      "weather-server": {
+        "command": "node",
+        "args": [
+          "c:/Users/kukul/SwiftnetEmpire/mcp-servers/weather-server/src/index.js"
+        ]
+      },
+      "github-server": {
+        "command": "node",
+        "args": [
+          "c:/Users/kukul/SwiftnetEmpire/mcp-servers/github-server/src/index.js"
+        ]
+      },
+      "SwiftnetEmpire": {
+        "url": "https://api.toolrouter.ai/u/03f8b164-5ab7-47ae-8dce-bfeb92ba824d/sse"
+      }
+    }
+  },
+  "git.autofetch": true,
+  "augment.nextEdit.highlightSuggestionsInTheEditor": true,
+  "cline.modelSettings.o3Mini.reasoningEffort": "high",
+  "git.enableSmartCommit": true,
+  "makefile.configureOnOpen": true,
+  "codestream.serverUrl": "https://codestream-api-v2-us1.service.newrelic.com"
+}
